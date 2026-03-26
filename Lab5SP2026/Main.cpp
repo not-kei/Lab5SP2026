@@ -51,8 +51,8 @@ int main()
 	};
 
 	// Counting the oil spill area for different starting points
-	std::cout << "Spill at (0, 2): " << calculateSpillArea(oilSpillGrid, 0, 2) << std::endl;
-	std::cout << "Spill at (3, 0): " << calculateSpillArea(oilSpillGrid, 3, 0) << std::endl;
-	std::cout << "Spill at (2, 4): " << calculateSpillArea(oilSpillGrid, 2, 4) << std::endl;
+	std::cout << "Spill at (0, 2): " << calculateSpillArea(oilSpillGrid, 0, 2) << std::endl; // first spill, should return 4
+	std::cout << "Spill at (1, 1): " << calculateSpillArea(oilSpillGrid, 1, 1) << std::endl; //clean water, shoud, return 0
+	std::cout << "Spill at (0, 0): " << calculateSpillArea(oilSpillGrid, 0, 0) << std::endl; //testing the boarder, should return 0
 
 }
