@@ -17,24 +17,24 @@ const int value2 = 5; // Number of columns in the grid
 	Preconditions: grid_ is a 2D array representing the spill area, row and col are the current position in the grid
 	Postconditions: Returns the total area of the spill connected to the current position
 */
-int calculateSpillArea(int grid_[value1][value2], const int row, const int col)
+int calculateSpillArea(int oilSpillGrid_[value1][value2], const int row, const int col)
 {
 	// Check for out-of-bounds locations
 	if (row < 0 || row >= value1 || col < 0 || col >= value2)
 		return 0;
 
 	// If the cell is not part of the spill (0), return 0
-	if (grid_[row][col] == 0)
+	if (oilSpillGrid_[row][col] == 0)
 		return 0;
 
-	grid_[row][col] = 0; // Mark the cell as visited
+	oilSpillGrid_[row][col] = 0; // Mark the cell as visited
 	int area = 1; // Count the current cell
 
 	// Recursively explore adjacent cells
-	area += calculateSpillArea(grid_, row - 1, col); // Up
-	area += calculateSpillArea(grid_, row + 1, col); // Down
-	area += calculateSpillArea(grid_, row, col - 1); // Left
-	area += calculateSpillArea(grid_, row, col + 1); // Right
+	area += calculateSpillArea(oilSpillGrid_, row - 1, col); // Up
+	area += calculateSpillArea(oilSpillGrid_, row + 1, col); // Down
+	area += calculateSpillArea(oilSpillGrid_, row, col - 1); // Left
+	area += calculateSpillArea(oilSpillGrid_, row, col + 1); // Right
 
 	return area;
 }
@@ -42,7 +42,7 @@ int calculateSpillArea(int grid_[value1][value2], const int row, const int col)
 int main()
 {
 	// Sample grid representing the spill area (1 for spill, 0 for no spill)
-	int grid[value1][value2] =
+	int oilSpillGrid[value1][value2] =
 	{
 		{0,0,1,1,0},
 		{0,1,1,0,0},
@@ -51,8 +51,8 @@ int main()
 	};
 
 	// Counting the oil spill area for different starting points
-	std::cout << "Spill at (0, 2): " << calculateSpillArea(grid, 0, 2) << std::endl;
-	std::cout << "Spill at (3, 0): " << calculateSpillArea(grid, 3, 0) << std::endl;
-	std::cout << "Spill at (2, 4): " << calculateSpillArea(grid, 2, 4) << std::endl;
+	std::cout << "Spill at (0, 2): " << calculateSpillArea(oilSpillGrid, 0, 2) << std::endl;
+	std::cout << "Spill at (3, 0): " << calculateSpillArea(oilSpillGrid, 3, 0) << std::endl;
+	std::cout << "Spill at (2, 4): " << calculateSpillArea(oilSpillGrid, 2, 4) << std::endl;
 
 }
